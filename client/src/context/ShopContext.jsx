@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { authFetch } from "../utils/authFetch";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 const ShopContext = createContext();
@@ -54,10 +55,9 @@ export function ShopProvider({ children }) {
   const clearCart = () => setCart([]);
   const addProduct = async (product) => {
     try {
-      const response = await fetch(`${API_URL}/api/products`, {
+      const response = await authFetch(`${API_URL}/api/products`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify(product),
       });
       if (!response.ok) throw new Error("Failed to add product");
@@ -69,10 +69,9 @@ export function ShopProvider({ children }) {
   };
   const updateProduct = async (id, productData) => {
     try {
-      const response = await fetch(`${API_URL}/api/products/${id}`, {
+      const response = await authFetch(`${API_URL}/api/products/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify(productData),
       });
       if (!response.ok) throw new Error("Failed to update product");
@@ -84,10 +83,10 @@ export function ShopProvider({ children }) {
   };
   const deleteProduct = async (id) => {
     try {
-      await fetch(`${API_URL}/api/products/${id}`, {
+      const response = await authFetch(`${API_URL}/api/products/${id}`, {
         method: "DELETE",
-        credentials: "include",
       });
+      if (!response.ok) throw new Error("Failed to delete product");
       setProductsList((prev) => prev.filter((p) => p.id !== id));
     } catch (err) {
       console.error(err);
@@ -95,10 +94,9 @@ export function ShopProvider({ children }) {
   };
   const placeOrder = async (user, shippingDetails) => {
     try {
-      const response = await fetch(`${API_URL}/api/orders`, {
+      const response = await authFetch(`${API_URL}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({
           userEmail: user.email,
           shipping: shippingDetails,
@@ -141,7 +139,7 @@ export function ShopProvider({ children }) {
   };
   const addGalleryImages = async (images) => {
     try {
-      const res = await fetch(`${API_URL}/api/gallery`, {
+      const res = await authFetch(`${API_URL}/api/gallery`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ images }),
@@ -160,7 +158,7 @@ export function ShopProvider({ children }) {
 
   const reorderGalleryImages = async (updates) => {
     try {
-      const res = await fetch(`${API_URL}/api/gallery/reorder`, {
+      const res = await authFetch(`${API_URL}/api/gallery/reorder`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ updates }),
@@ -179,7 +177,7 @@ export function ShopProvider({ children }) {
 
   const deleteGalleryImage = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/api/gallery/${id}`, {
+      const res = await authFetch(`${API_URL}/api/gallery/${id}`, {
         method: "DELETE",
       });
       const data = await res.json();

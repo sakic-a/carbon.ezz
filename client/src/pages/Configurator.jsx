@@ -180,7 +180,7 @@ function PriceInquiryModal({ isOpen, onClose }) {
               required
               value={phone}
               onChange={(e) => {
-                const val = e.target.value.replace(/[^\d\s\+\-\(\)]/g, '');
+                const val = e.target.value.replace(/[^\d\s+()-]/g, '');
                 setPhone(val);
               }}
               placeholder="+387 61 123 456"

@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useShop } from "../context/ShopContext";
 import { useLanguage } from "../context/LanguageContext";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { authFetch } from "../utils/authFetch";
 import {
   ShoppingBag,
   MessageSquare,
@@ -126,13 +127,13 @@ export default function UserDashboard() {
   const [pwLoading, setPwLoading] = useState(false);
   const [pwSuccess, setPwSuccess] = useState("");
   const [pwError, setPwError] = useState("");
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const fetchOrders = () => {
     if (!user) return;
     setOrdersLoading(true);
-    fetch(`${API}/orders/user/${encodeURIComponent(user.email)}`, {
-      credentials: "include",
-    })
+    authFetch(`${API}/orders/user/${encodeURIComponent(user.email)}`)
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status}`);
         return r.json();
@@ -181,9 +182,7 @@ export default function UserDashboard() {
   useEffect(() => {
     if (!user) return;
     setMessagesLoading(true);
-    fetch(`${API}/messages/user/${encodeURIComponent(user.email)}`, {
-      credentials: "include",
-    })
+    authFetch(`${API}/messages/user/${encodeURIComponent(user.email)}`)
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status}`);
         return r.json();
@@ -231,9 +230,7 @@ export default function UserDashboard() {
   const fetchConfigInquiries = () => {
     if (!user) return;
     setConfigInquiriesLoading(true);
-    fetch(`${API}/configurator-inquiries/user/${encodeURIComponent(user.email)}`, {
-      credentials: "include",
-    })
+    authFetch(`${API}/configurator-inquiries/user/${encodeURIComponent(user.email)}`)
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status}`);
         return r.json();
@@ -389,9 +386,8 @@ export default function UserDashboard() {
         setMsgPhone("");
         setMsgName(user?.name || "");
         setMsgEmail(user?.email || "");
-        const updated = await fetch(
-          `${API}/messages/user/${encodeURIComponent(user.email)}`,
-          { credentials: "include" }
+        const updated = await authFetch(
+          `${API}/messages/user/${encodeURIComponent(user.email)}`
         ).then((r) => r.json());
         setMessages(Array.isArray(updated) ? updated : []);
       }
@@ -409,10 +405,9 @@ export default function UserDashboard() {
     if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/.test(newPw)) { setPwError(td("pwTooShort")); return; }
     setPwLoading(true);
     try {
-      const res = await fetch(`${API}/auth/change-password`, {
+      const res = await authFetch(`${API}/auth/change-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ email: user.email, currentPassword: currentPw, newPassword: newPw }),
       });
       const data = await res.json();
@@ -428,16 +423,12 @@ export default function UserDashboard() {
     setPwLoading(false);
   };
 
-  const [deleteLoading, setDeleteLoading] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
-
   const handleDeleteProfile = async () => {
     if (!window.confirm(lang === "bs" ? "Da li ste sigurni da želite obrisati vaš profil? Ova akcija je nepovratna." : "Are you sure you want to delete your profile? This action is irreversible.")) return;
     setDeleteLoading(true);
     try {
-      const res = await fetch(`${API}/auth/profile`, {
+      const res = await authFetch(`${API}/auth/profile`, {
         method: "DELETE",
-        credentials: "include",
       });
       if (res.ok) {
         logout();

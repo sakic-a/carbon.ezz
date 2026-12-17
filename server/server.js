@@ -25,10 +25,16 @@ const app = express();
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5001;
 
-const COOKIE_OPTIONS = {
+const isProduction = process.env.NODE_ENV === "production";
+
+const CLEAR_COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "none",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+};
+
+const COOKIE_OPTIONS = {
+  ...CLEAR_COOKIE_OPTIONS,
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
@@ -79,7 +85,11 @@ app.use("/uploads", express.static(uploadsDir));
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers["authorization"];
-  const token = req.cookies?.token || (authHeader && authHeader.split(" ")[1]);
+  const bearerToken =
+    authHeader && authHeader.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : null;
+  const token = bearerToken || req.cookies?.token;
 
   if (!token)
     return res.status(401).json({ success: false, error: "No token provided" });
@@ -224,6 +234,7 @@ app.post("/api/auth/login", async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        token: token,
       },
     });
   } catch (err) {
@@ -270,6 +281,7 @@ app.post("/api/auth/register", async (req, res) => {
         name: newUser.rows[0].name,
         email: newUser.rows[0].email,
         role: "customer",
+        token: token,
       },
     });
   } catch (err) {
@@ -305,7 +317,7 @@ app.delete("/api/auth/profile", authenticateToken, async (req, res) => {
   try {
     const userId = req.user.id;
     await db.query("DELETE FROM users WHERE id = $1", [userId]);
-    res.clearCookie("token", { httpOnly: true, sameSite: "none", secure: process.env.NODE_ENV === "production" });
+    res.clearCookie("token", CLEAR_COOKIE_OPTIONS);
     res.json({ success: true });
   } catch (err) {
     console.error("Delete profile error:", err.message);
@@ -348,7 +360,7 @@ app.get(
 );
 
 app.post("/api/auth/logout", (req, res) => {
-  res.clearCookie("token", { httpOnly: true, sameSite: "none", secure: process.env.NODE_ENV === "production" });
+  res.clearCookie("token", CLEAR_COOKIE_OPTIONS);
   res.json({ success: true });
 });
 

@@ -15,6 +15,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { CATEGORIES } from '../data/categories';
 import { getImageUrl } from '../utils/imageUrl';
+import { authFetch } from '../utils/authFetch';
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 function SortableProductRow({ p, lang, reorderMode, onEdit, onDelete, onToggleStock }) {
@@ -129,15 +130,6 @@ export default function Admin() {
     const [orders, setOrders] = useState([]);
     const [messages, setMessages] = useState([]);
     const [inquiries, setInquiries] = useState([]);
-
-    const fetchWithAuth = async (url, options = {}) => {
-        const token = user?.token;
-        const headers = { ...options.headers };
-        if (token) {
-            headers["Authorization"] = `Bearer ${token}`;
-        }
-        return fetch(url, { ...options, headers, credentials: "include" });
-    };
     const [activeTab, setActiveTab] = useState('orders');
     const [pName, setPName] = useState('');
     const [pNameBs, setPNameBs] = useState('');
@@ -174,9 +166,8 @@ export default function Admin() {
         const formData = new FormData();
         formData.append("image", file);
         try {
-            const res = await fetch(`${API_URL}/api/upload`, {
+            const res = await authFetch(`${API_URL}/api/upload`, {
                 method: "POST",
-                credentials: "include",
                 body: formData,
             });
             const data = await res.json();
@@ -205,9 +196,8 @@ export default function Admin() {
         const formData = new FormData();
         files.forEach((file) => formData.append("gallery", file));
         try {
-            const res = await fetch(`${API_URL}/api/upload-gallery`, {
+            const res = await authFetch(`${API_URL}/api/upload-gallery`, {
                 method: "POST",
-                credentials: "include",
                 body: formData,
             });
             const data = await res.json();
@@ -233,17 +223,17 @@ export default function Admin() {
         const fetchAdminData = async () => {
             try {
                 // Fetch individually so one failure doesn't block the others!
-                fetchWithAuth(`${API_URL}/api/admin/orders`)
+                authFetch(`${API_URL}/api/admin/orders`)
                     .then(res => res.json())
                     .then(data => { if (Array.isArray(data)) setOrders(data); })
                     .catch(err => console.error(err));
                     
-                fetchWithAuth(`${API_URL}/api/admin/messages`)
+                authFetch(`${API_URL}/api/admin/messages`)
                     .then(res => res.json())
                     .then(data => { if (Array.isArray(data)) setMessages(data); })
                     .catch(err => console.error(err));
                     
-                fetchWithAuth(`${API_URL}/api/admin/configurator-inquiries`)
+                authFetch(`${API_URL}/api/admin/configurator-inquiries`)
                     .then(res => res.json())
                     .then(data => { if (Array.isArray(data)) setInquiries(data); })
                     .catch(err => console.error(err));
@@ -257,7 +247,7 @@ export default function Admin() {
     }, [navigate, user, authLoading]);
     const handleStatusUpdate = async (orderId, status) => {
         try {
-            await fetchWithAuth(`${API_URL}/api/orders/${orderId}/status`, {
+            await authFetch(`${API_URL}/api/orders/${orderId}/status`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status })
@@ -340,10 +330,9 @@ export default function Admin() {
 
     const handleSaveReorder = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/products/reorder`, {
+            const res = await authFetch(`${API_URL}/api/products/reorder`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
-                credentials: "include",
                 body: JSON.stringify({ orderedIds: orderedProducts.map(p => p.id) }),
             });
             if (!res.ok) throw new Error(`${res.status}`);
@@ -391,7 +380,7 @@ export default function Admin() {
     };
     const handleReply = async (msgId, replyText) => {
         try {
-            const res = await fetchWithAuth(`${API_URL}/api/messages/${msgId}/reply`, {
+            const res = await authFetch(`${API_URL}/api/messages/${msgId}/reply`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ reply: replyText })
@@ -407,9 +396,8 @@ export default function Admin() {
     const handleDeleteInquiry = async (inquiryId) => {
         if (!window.confirm(t('faq', 'confirmDelete') || "Are you sure you want to delete this inquiry?")) return;
         try {
-            const res = await fetch(`${API_URL}/api/admin/configurator-inquiries/${inquiryId}`, {
+            const res = await authFetch(`${API_URL}/api/admin/configurator-inquiries/${inquiryId}`, {
                 method: 'DELETE',
-                credentials: "include",
             });
             const data = await res.json();
             if (data.success) {
@@ -421,7 +409,7 @@ export default function Admin() {
     };
     const handleInquiryReply = async (inqId, replyText) => {
         try {
-            const res = await fetchWithAuth(`${API_URL}/api/admin/configurator-inquiries/${inqId}/reply`, {
+            const res = await authFetch(`${API_URL}/api/admin/configurator-inquiries/${inqId}/reply`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ reply: replyText })
@@ -983,12 +971,8 @@ export default function Admin() {
                                                 try {
                                                     const formData = new FormData();
                                                     files.forEach(f => formData.append('gallery', f));
-                                                    const res = await fetch(`${API_URL}/api/upload-gallery`, {
+                                                    const res = await authFetch(`${API_URL}/api/upload-gallery`, {
                                                         method: 'POST',
-                                                        headers: {
-                                                            'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
-                                                        },
-                                                        credentials: 'include',
                                                         body: formData
                                                     });
                                                     const data = await res.json();
@@ -1020,12 +1004,8 @@ export default function Admin() {
                                                     try {
                                                         const formData = new FormData();
                                                         files.forEach(f => formData.append('gallery', f));
-                                                        const res = await fetch(`${API_URL}/api/upload-gallery`, {
+                                                        const res = await authFetch(`${API_URL}/api/upload-gallery`, {
                                                             method: 'POST',
-                                                            headers: {
-                                                                'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
-                                                            },
-                                                            credentials: 'include',
                                                             body: formData
                                                         });
                                                         const data = await res.json();

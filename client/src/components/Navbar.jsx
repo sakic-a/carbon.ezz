@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { useAuth } from "../context/AuthContext";
 import { useShop } from "../context/ShopContext";
+import { authFetch } from "../utils/authFetch";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 
@@ -28,9 +29,9 @@ export default function Navbar() {
         const emailEnc = encodeURIComponent(user.email);
 
         const [ordersRes, messagesRes, configRes] = await Promise.all([
-          fetch(`${API_URL}/api/orders/user/${emailEnc}`, { credentials: "include" }).then((r) => r.ok ? r.json() : []),
-          fetch(`${API_URL}/api/messages/user/${emailEnc}`, { credentials: "include" }).then((r) => r.ok ? r.json() : []),
-          fetch(`${API_URL}/api/configurator-inquiries/user/${emailEnc}`, { credentials: "include" }).then((r) => r.ok ? r.json() : []),
+          authFetch(`${API_URL}/api/orders/user/${emailEnc}`).then((r) => r.ok ? r.json() : []),
+          authFetch(`${API_URL}/api/messages/user/${emailEnc}`).then((r) => r.ok ? r.json() : []),
+          authFetch(`${API_URL}/api/configurator-inquiries/user/${emailEnc}`).then((r) => r.ok ? r.json() : []),
         ]);
 
         let totalCount = 0;
