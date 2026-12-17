@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:carbonez.ba:docs:llms",
+      "displayName": "Carbon.ez Site Overview (llms.txt)",
+      "description": "Markdown overview of Carbon.ez custom carbon fiber steering wheels, real-time wheel configurator, shop catalog, gallery, and contact channels.",
+      "type": "text/markdown",
+      "url": "https://carbonez.ba/llms.txt",
+      "representativeQueries": [
+        "custom carbon fiber steering wheel Bosnia",
+        "configure custom steering wheel Carbon.ez",
+        "Carbon.ez steering wheel shop and pricing",
+        "contact Carbon.ez Visoko custom steering wheels"
+      ]
+    }
+  ]
+}

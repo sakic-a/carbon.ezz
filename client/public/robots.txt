@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /cart
+Disallow: /auth/
+
+Sitemap: https://carbonez.ba/sitemap.xml

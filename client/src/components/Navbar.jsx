@@ -148,8 +148,9 @@ export default function Navbar() {
             onClick={toggleLanguage}
             className="flex items-center text-secondary hover:text-primary transition-colors"
             title="Switch Language"
+            aria-label={lang === "bs" ? "Promijeni jezik" : "Switch language"}
           >
-            <Globe size={20} />
+            <Globe size={20} aria-hidden="true" />
             <span className="ml-[5px] text-xs font-bold">
               {lang.toUpperCase()}
             </span>
@@ -188,22 +189,31 @@ export default function Navbar() {
               onClick={() => { logout(); navigate("/login"); }}
               className="flex items-center text-secondary hover:text-primary transition-colors"
               title={t("nav", "logout")}
+              aria-label={t("nav", "logout")}
             >
-              <LogOut size={20} />
+              <LogOut size={20} aria-hidden="true" />
             </button>
           )}
         </div>
 
         <button
-          className="md:hidden text-secondary"
+          type="button"
+          className="md:hidden text-secondary p-2 -mr-2"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={
+            isOpen
+              ? (lang === "bs" ? "Zatvori meni" : "Close menu")
+              : (lang === "bs" ? "Otvori meni" : "Open menu")
+          }
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="md:hidden absolute top-[70px] left-0 w-full bg-white shadow-md border-t border-gray-100 flex flex-col p-5 gap-4">
+        <div id="mobile-menu" className="md:hidden absolute top-[70px] left-0 w-full bg-white shadow-md border-t border-gray-100 flex flex-col p-5 gap-4">
           <Link
             to="/"
             className="text-lg py-2 border-b border-gray-100"
