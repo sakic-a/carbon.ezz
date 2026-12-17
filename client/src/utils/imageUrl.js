@@ -22,3 +22,11 @@ export function getImageUrl(url) {
 
   return finalUrl;
 }
+
+export function getGalleryWebpSrcSet(url) {
+  if (typeof url !== "string" || !/^\/gallery\/.+\.jpe?g$/i.test(url)) {
+    return null;
+  }
+  const base = url.replace(/\.jpe?g$/i, "");
+  return `${base}-400w.webp 400w, ${base}-800w.webp 800w`;
+}

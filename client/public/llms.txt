@@ -1,20 +1,35 @@
-# Carbon.ez
+# Carbon.ez — Karbonski Volani, Presvlačenje Volana i Auto Tapaciranje (BiH)
 
-> Handcrafted custom carbon fiber steering wheels, OEM-core fitment, real-time 3D/layered wheel configurator, and interior performance accessories based in Visoko, Bosnia & Herzegovina.
+> Specijalizovana radionica u Visokom (Bosna i Hercegovina, blizu Sarajeva i Zenice) za ručnu izradu karbonskih volana, preoblikovanje i presvlačenje volana (pravi karbon, italijanska Alcantara, glatka i perforirana Nappa koža) na originalnim OEM bazama, te profesionalno tapaciranje auto interijera i nautike.
 
-Carbon.ez designs and builds custom steering wheels using genuine carbon fiber, Italian Alcantara, and perforated or smooth Nappa leather on OEM steering wheel cores for plug-and-play fitment. Customers can browse ready-made products or design a bespoke build online and request a quote.
+Carbon.ez izrađuje i personalizuje volane i auto interijere za klijente širom Bosne i Hercegovine (Visoko, Sarajevo, Zenica, Tuzla, Mostar, Banja Luka i ostali gradovi), regiona Balkana (Hrvatska, Srbija, Crna Gora, Slovenija) i dijaspore u EU. Putem online konfiguratora na web stranici klijenti mogu u stvarnom vremenu dizajnirati svoj volan i poslati upit za cijenu.
 
-## Main Pages
+## Usluge i materijali
 
-- [Home](https://carbonez.ba/): Brand overview, core craftsmanship highlights, featured builds, and quick links to the configurator and shop.
-- [Wheel Configurator](https://carbonez.ba/configurator): Interactive customizer to choose steering wheel shape, top/bottom/side materials, stitching color, 12-o'clock ring, and submit a custom quote inquiry.
-- [Shop](https://carbonez.ba/shop): Catalog of custom steering wheels, paddle shifters, hubs, and interior accessories available to order.
-- [Gallery](https://carbonez.ba/gallery): Portfolio of completed custom steering wheel builds installed in customer vehicles.
-- [About Us](https://carbonez.ba/about): Workshop background, materials, build process, and contact form.
-- [Privacy Policy](https://carbonez.ba/privacy-policy): Information on cookies, session data, and customer privacy.
+- **Izrada i preoblikovanje karbonskih volana:** Ručna obrada na OEM bazi volana (100% fabričko pristajanje), sportski ergonomski profil, ravno dno (*flat-bottom*), pravi karbon (*carbon fiber*), 12-satni prsten u boji i šavovi po želji.
+- **Presvlačenje volana kožom i Alkantarom:** Originalna italijanska Alcantara, glatka i perforirana Nappa koža za sve marke vozila (Audi, BMW, Mercedes-Benz, Volkswagen, Škoda, Seat, Porsche i dr.).
+- **Tapaciranje i personalizacija auto interijera:** Kompletno tapaciranje i obnova unutrašnjosti automobila vrhunskim materijalima.
+- **Tapaciranje nautike:** Profesionalno presvlačenje i obnova sjedišta i interijera čamaca i plovila.
 
-## Contact & Social
+## Glavne stranice
 
-- [Instagram](https://www.instagram.com/carbon.ez): Latest steering wheel builds and customer photos.
-- [Facebook](https://www.facebook.com/people/Carbonez/61577012291368/): Official Carbon.ez Facebook page.
-- [OLX Shop](https://olx.ba/shops/CarbonEZ/aktivni): Local Bosnia & Herzegovina marketplace listings.
+- [Početna stranica](https://carbonez.ba/): Pregled usluga, prednosti OEM ugradnje i izdvojeni radovi iz galerije.
+- [Online Konfigurator Volana](https://carbonez.ba/configurator): Interaktivni alat u stvarnom vremenu za odabir oblika volana (fabrički, ravno dno, sportski), materijala, boje konca i slanje upita za cijenu.
+- [Trgovina](https://carbonez.ba/shop): Ponuda gotovih volana, ručica mjenjača (*paddle shifters*), glava volana i dodataka.
+- [Galerija radova](https://carbonez.ba/gallery): Fotografije završenih custom volana ugrađenih u vozila zadovoljnih klijenata.
+- [O nama i Kontakt](https://carbonez.ba/about): Detalji o radionici u Visokom, česta pitanja (FAQ) i kontakt forma.
+- [Detaljan AI vodič (llms-full.txt)](https://carbonez.ba/llms-full.txt): Kompletan opis usluga, procesa narudžbe, podržanih modela vozila i odgovori na česta pitanja na bosanskom jeziku.
+- [Politika privatnosti](https://carbonez.ba/privacy-policy): Pravila o zaštiti podataka i kolačićima.
+
+## Kontakt i društvene mreže
+
+- **Lokacija:** Visoko, Bosna i Hercegovina (71300)
+- **Telefon / Viber / WhatsApp:** +387 61 353 966
+- **Email:** karbonezzz@gmail.com
+- [Instagram (@carbon.ez)](https://www.instagram.com/carbon.ez): Najnoviji radovi, video prikazi i upiti putem DM-a.
+- [Facebook (Carbonez)](https://www.facebook.com/people/Carbonez/61577012291368/): Zvanična Facebook stranica.
+- [OLX.ba Trgovina (CarbonEZ)](https://olx.ba/shops/CarbonEZ/aktivni): Aktivni oglasi i gotovi volani za tržište Bosne i Hercegovine.
+
+## English Summary
+
+Carbon.ez is a custom steering wheel and automotive/marine upholstery workshop based in Visoko, Bosnia & Herzegovina (near Sarajevo). We handcraft custom carbon fiber, Italian Alcantara, and Nappa leather steering wheels on OEM cores with worldwide shipping, and offer an interactive real-time configurator at https://carbonez.ba/configurator.

@@ -3,6 +3,7 @@ import { ArrowRight, Wrench, Award, DraftingCompass, ChevronRight } from "lucide
 import { useLanguage } from "../context/LanguageContext";
 import { useShop } from "../context/ShopContext";
 import ProductCard from "../components/ProductCard";
+import { getImageUrl, getGalleryWebpSrcSet } from "../utils/imageUrl";
 
 const services = [
   { Icon: Wrench,          titleKey: "s1_title", descKey: "s1_desc" },
@@ -32,7 +33,9 @@ export default function Home() {
       {/* ── HERO ─────────────────────────────────────────────────── */}
       <section className="hp-hero" style={carbonBg}>
         <div className="hp-hero__content">
-          <span className="hp-hero__tag">Visoko, Bosnia &amp; Herzegovina</span>
+          <span className="hp-hero__tag">
+            {lang === "bs" ? "Visoko, Bosna i Hercegovina" : "Visoko, Bosnia & Herzegovina"}
+          </span>
           <h1 className="hp-hero__h1">{t("hero", "title")}</h1>
           <p className="hp-hero__sub">{t("hero", "subtitle")}</p>
           <div className="hp-hero__btns">
@@ -139,16 +142,34 @@ export default function Home() {
             <h2 className="hp-section__title" style={{ marginBottom: 0 }}>{t("nav", "gallery")}</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((image, i) => (
-              <div key={i} className="rounded-lg overflow-hidden shadow-sm bg-gray-100 relative group aspect-square">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {galleryImages.map((image, i) => {
+              const webpSrcSet = getGalleryWebpSrcSet(image.src);
+              return (
+                <div key={i} className="rounded-lg overflow-hidden shadow-sm bg-gray-100 relative group aspect-square">
+                  <picture className="block w-full h-full">
+                    {webpSrcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={webpSrcSet}
+                        sizes="(min-width: 1280px) 390px, (min-width: 768px) 30vw, 44vw"
+                      />
+                    )}
+                    <img
+                      src={getImageUrl(image.src)}
+                      alt={
+                        image.alt ||
+                        (lang === "bs"
+                          ? "Ručno rađeni karbonski volan — Carbon.ez Visoko"
+                          : "Custom carbon steering wheel — Carbon.ez")
+                      }
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+              );
+            })}
           </div>
           <div style={{ textAlign: "center", marginTop: 40 }}>
             <Link to="/gallery" className="hp-btn-outline" onClick={() => window.scrollTo(0, 0)}>
@@ -266,13 +287,23 @@ export default function Home() {
         }
         .hp-btn-primary:hover { background: #fde047; transform: translateY(-1px); }
         .hp-btn-primary--pulse {
-          box-shadow: 0 0 0 0 rgba(250,204,21,0.6);
-          animation: hp-pulse 2.4s ease-in-out infinite;
+          position: relative;
+          z-index: 0;
+        }
+        .hp-btn-primary--pulse::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          border: 2px solid #facc15;
+          pointer-events: none;
+          animation: hp-pulse 2.4s ease-out infinite;
+          will-change: transform, opacity;
         }
         @keyframes hp-pulse {
-          0%   { box-shadow: 0 0 0 0   rgba(250,204,21,0.55); }
-          60%  { box-shadow: 0 0 0 12px rgba(250,204,21,0); }
-          100% { box-shadow: 0 0 0 0   rgba(250,204,21,0); }
+          0%   { transform: scale(1); opacity: 0.65; }
+          70%  { transform: scale(1.13, 1.45); opacity: 0; }
+          100% { transform: scale(1.13, 1.45); opacity: 0; }
         }
 
         .hp-btn-ghost {

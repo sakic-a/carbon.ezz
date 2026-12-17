@@ -2,7 +2,7 @@ import { Instagram, Facebook, MapPin, ShoppingBag, Mail } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <footer className="bg-black text-white py-10 text-center mt-auto">
       <div className="container mx-auto px-4">
@@ -56,7 +56,7 @@ export default function Footer() {
         <div className="mt-4 flex flex-col items-center gap-2">
           <p>{t("footer", "rights")}</p>
           <a href="/privacy-policy" className="text-sm text-carbon-400 hover:text-primary transition-colors underline">
-            Privacy Policy
+            {lang === "bs" ? "Politika privatnosti" : "Privacy Policy"}
           </a>
         </div>
       </div>

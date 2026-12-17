@@ -1,25 +1,219 @@
 <!doctype html>
-<html lang="en">
+<html lang="bs">
 
 <head>
-  <!-- Google Tag -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NGX5GHHJ"></script>
+  <!-- Google Tag (deferred until first interaction or post-load idle) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    (function () {
+      var loaded = false;
+      function loadGtm() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NGX5GHHJ';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, loadGtm, { once: true, passive: true });
+      });
+      window.addEventListener('load', function () {
+        setTimeout(loadGtm, 3500);
+      });
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Carbon.ez — Custom carbon fiber steering wheels, configurator, and performance accessories." />
+  <title>Carbon.ez | Karbonski Volani, Presvlačenje Volana i Auto Tapaciranje — Visoko, BiH</title>
+  <meta name="description" content="Carbon.ez (Visoko, Bosna i Hercegovina) — ručna izrada karbonskih volana, presvlačenje i preoblikovanje volana (pravi karbon, italijanska Alcantara, Nappa i perforirana koža), online konfigurator volana te profesionalno tapaciranje auto interijera i nautike. Dostava širom BiH i u inostranstvo." />
+  <meta name="keywords" content="karbonski volani, presvlačenje volana, preoblikovanje volana, tapaciranje volana, auto tapaciranje, tapaciranje auto interijera, tapaciranje nautike, alcantara volan, ravno dno volan, custom volani BiH, Visoko, Sarajevo, Bosna i Hercegovina, Carbon.ez" />
+  <meta name="geo.region" content="BA" />
+  <meta name="geo.placename" content="Visoko, Bosna i Hercegovina" />
+  <meta name="geo.position" content="43.9889;18.1781" />
+  <meta name="ICBM" content="43.9889, 18.1781" />
+
   <link rel="canonical" href="https://carbonez.ba/" />
+  <link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/" />
+  <link rel="alternate" hreflang="bs" href="https://carbonez.ba/" />
+  <link rel="alternate" hreflang="x-default" href="https://carbonez.ba/" />
   <link rel="ard" href="/.well-known/ard.json" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Carbon.ez AI sažetak (llms.txt)" />
+
+  <!-- Open Graph / Social & AI Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Carbon.ez" />
+  <meta property="og:locale" content="bs_BA" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://carbonez.ba/" />
+  <meta property="og:title" content="Carbon.ez | Karbonski Volani, Presvlačenje Volana i Auto Tapaciranje — BiH" />
+  <meta property="og:description" content="Ručna izrada i preoblikovanje volana od pravog karbona, italijanske Alkantare i Nappa kože, uz online konfigurator i tapaciranje auto interijera i nautike u Visokom (BiH)." />
+  <meta property="og:image" content="https://carbonez.ba/gallery/20260722_195838.jpg.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carbon.ez | Karbonski Volani i Presvlačenje Volana — BiH" />
+  <meta name="twitter:description" content="Dizajnirajte svoj custom volan u online konfiguratoru. Pravi karbon, Alcantara i Nappa koža — Visoko, Bosna i Hercegovina." />
+  <meta name="twitter:image" content="https://carbonez.ba/gallery/20260722_195838.jpg.jpeg" />
+
   <meta name="facebook-domain-verification" content="ro8gierlwqxqgvcg5fa81xvakt60n8" />
-  <title>Carbon.ez | Custom Steering Wheels</title>
+
+  <!-- Schema.org Structured Data for Search Engines & AI Assistants -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutomotiveBusiness",
+        "@id": "https://carbonez.ba/#business",
+        "name": "Carbon.ez",
+        "alternateName": ["Carbonez", "Carbon EZ", "Carbon.ez BiH"],
+        "description": "Specijalizovana radionica u Visokom (Bosna i Hercegovina) za ručnu izradu karbonskih volana, preoblikovanje i presvlačenje volana (karbon, italijanska Alcantara, glatka i perforirana Nappa koža), kao i profesionalno tapaciranje auto interijera i nautike.",
+        "url": "https://carbonez.ba/",
+        "image": "https://carbonez.ba/gallery/20260722_195838.jpg.jpeg",
+        "telephone": "+38761353966",
+        "email": "karbonezzz@gmail.com",
+        "priceRange": "$$",
+        "inLanguage": ["bs", "en"],
+        "knowsLanguage": ["bs", "hr", "sr", "en"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Visoko",
+          "addressRegion": "Zeničko-dobojski kanton",
+          "addressCountry": "BA"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 43.9889,
+          "longitude": 18.1781
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Bosna i Hercegovina" },
+          { "@type": "City", "name": "Visoko" },
+          { "@type": "City", "name": "Sarajevo" },
+          { "@type": "City", "name": "Zenica" },
+          { "@type": "City", "name": "Tuzla" },
+          { "@type": "City", "name": "Mostar" },
+          { "@type": "City", "name": "Banja Luka" },
+          { "@type": "Country", "name": "Hrvatska" },
+          { "@type": "Country", "name": "Srbija" },
+          { "@type": "Country", "name": "Crna Gora" },
+          { "@type": "Country", "name": "Slovenija" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/carbon.ez",
+          "https://www.facebook.com/people/Carbonez/61577012291368/",
+          "https://olx.ba/shops/CarbonEZ/aktivni"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Usluge izrade volana i auto tapaciranja",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Izrada i preoblikovanje karbonskih volana",
+                "description": "Ručna izrada custom volana na OEM bazi sa pravim karbonskim vlaknima, ravnim dnom (flat-bottom), sportskim ergonomskim profilom, 12-satnim prstenom i šavovima po želji.",
+                "url": "https://carbonez.ba/configurator"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Presvlačenje volana kožom i Alkantarom",
+                "description": "Profesionalno presvlačenje volana glatkom i perforiranom Nappa kožom ili originalnom italijanskom Alkantarom za sve marke automobila (Audi, BMW, Mercedes, VW, Porsche i druge).",
+                "url": "https://carbonez.ba/gallery"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tapaciranje i personalizacija auto interijera",
+                "description": "Kompletno tapaciranje i restauracija unutrašnjosti automobila vrhunskim materijalima po mjeri klijenta.",
+                "url": "https://carbonez.ba/about"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tapaciranje nautike",
+                "description": "Izrada i presvlačenje sjedišta i interijera plovila i čamaca izdržljivim premium materijalima.",
+                "url": "https://carbonez.ba/about"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://carbonez.ba/#website",
+        "url": "https://carbonez.ba/",
+        "name": "Carbon.ez",
+        "inLanguage": "bs-BA",
+        "publisher": { "@id": "https://carbonez.ba/#business" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://carbonez.ba/#faq",
+        "inLanguage": "bs-BA",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Gdje mogu uraditi presvlačenje ili izradu karbonskog volana u Bosni i Hercegovini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carbon.ez se nalazi u Visokom (blizu Sarajeva i Zenice) i specijalizovan je za presvlačenje, preoblikovanje i izradu custom karbonskih volana, kao i tapaciranje auto interijera i nautike za klijente iz cijele Bosne i Hercegovine i regiona."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kako mogu dizajnirati volan i saznati cijenu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na stranici https://carbonez.ba/configurator možete u stvarnom vremenu odabrati oblik volana (fabrički, ravno dno ili sportski), materijale (pravi karbon, italijanska Alcantara, glatka ili perforirana koža), boju konca i prsten na vrhu, te direktno poslati upit za ponudu cijene ili nas kontaktirati na +387 61 353 966."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Za koje marke automobila radite volane i da li odgovaraju fabričkim konektorima?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Radimo na originalnim (OEM) bazama volana za sve popularne marke (BMW, Audi, Volkswagen, Mercedes-Benz, Škoda, Seat, Porsche i druge), što garantuje 100% fabričko pristajanje, zadržavanje airbaga, komandi i jednostavnu ugradnju."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Šaljete li gotove volane brzom poštom po BiH i u inostranstvo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Da — vršimo slanje širom Bosne i Hercegovine, kao i međunarodnu dostavu u Hrvatsku, Srbiju, Crnu Goru, Sloveniju, Njemačku, Austriju, Švicarsku i ostale zemlje EU."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <main>
+      <h1>Carbon.ez — Karbonski volani, presvlačenje volana i tapaciranje auto interijera (Visoko, Bosna i Hercegovina)</h1>
+      <p>Carbon.ez je specijalizovana radionica iz Visokog (BiH) za ručnu izradu i preoblikovanje custom volana od pravog karbona, italijanske Alkantare i Nappa kože na OEM bazama, te profesionalno tapaciranje auto interijera i nautike.</p>
+      <ul>
+        <li><a href="https://carbonez.ba/configurator">Online Konfigurator Volana</a> — dizajnirajte oblik volana, materijale i šavove i zatražite ponudu cijene.</li>
+        <li><a href="https://carbonez.ba/shop">Trgovina</a> — gotovi volani, ručice mjenjača (paddles) i dodaci.</li>
+        <li><a href="https://carbonez.ba/gallery">Galerija Radova</a> — fotografije završenih volana u vozilima klijenata.</li>
+        <li><a href="https://carbonez.ba/about">O nama i Kontakt</a> — Visoko, Bosna i Hercegovina | Telefon: +387 61 353 966 | Email: karbonezzz@gmail.com.</li>
+      </ul>
+    </main>
+  </noscript>
   <script type="module" src="./src/main.jsx"></script>
 </body>
 

@@ -1,27 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://carbonez.ba/</loc>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/" />
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://carbonez.ba/shop</loc>
-    <priority>0.9</priority>
+    <loc>https://carbonez.ba/configurator</loc>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/configurator" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/configurator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/configurator" />
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://carbonez.ba/configurator</loc>
+    <loc>https://carbonez.ba/shop</loc>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/shop" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/shop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/shop" />
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://carbonez.ba/gallery</loc>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/gallery" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/gallery" />
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://carbonez.ba/about</loc>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/about" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/about" />
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://carbonez.ba/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="bs-BA" href="https://carbonez.ba/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="bs" href="https://carbonez.ba/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carbonez.ba/privacy-policy" />
     <priority>0.3</priority>
   </url>
 </urlset>

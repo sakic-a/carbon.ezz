@@ -2,15 +2,29 @@
   "entries": [
     {
       "identifier": "urn:air:carbonez.ba:docs:llms",
-      "displayName": "Carbon.ez Site Overview (llms.txt)",
-      "description": "Markdown overview of Carbon.ez custom carbon fiber steering wheels, real-time wheel configurator, shop catalog, gallery, and contact channels.",
+      "displayName": "Carbon.ez — Sažetak usluga (Bosna i Hercegovina)",
+      "description": "Sažetak na bosanskom jeziku o radionici Carbon.ez iz Visokog (BiH): izrada karbonskih volana, presvlačenje i preoblikovanje volana kožom i Alkantarom, online konfigurator te tapaciranje auto interijera i nautike.",
       "type": "text/markdown",
       "url": "https://carbonez.ba/llms.txt",
       "representativeQueries": [
-        "custom carbon fiber steering wheel Bosnia",
-        "configure custom steering wheel Carbon.ez",
-        "Carbon.ez steering wheel shop and pricing",
-        "contact Carbon.ez Visoko custom steering wheels"
+        "presvlačenje i preoblikovanje volana Bosna i Hercegovina",
+        "izrada karbonskih volana Sarajevo Visoko BiH",
+        "tapaciranje auto interijera i nautike BiH",
+        "online konfigurator custom volana Carbon.ez",
+        "custom carbon steering wheel Bosnia and Herzegovina"
+      ]
+    },
+    {
+      "identifier": "urn:air:carbonez.ba:docs:llms-full",
+      "displayName": "Carbon.ez — Kompletan vodič, cijene i česta pitanja (BiH)",
+      "description": "Detaljan vodič na bosanskom jeziku o materijalima (pravi karbon, italijanska Alcantara, Nappa koža), podržanim markama vozila, narudžbi, dostavi po BiH i EU te čestim pitanjima.",
+      "type": "text/markdown",
+      "url": "https://carbonez.ba/llms-full.txt",
+      "representativeQueries": [
+        "gdje presvući volan u Sarajevu ili Visokom",
+        "ko radi karbonske volane sa ravnim dnom u BiH",
+        "presvlačenje volana alkantarom ili perforiranom kožom cijena BiH",
+        "tapaciranje sjedišta automobila i čamaca Visoko Sarajevo"
       ]
     }
   ]
