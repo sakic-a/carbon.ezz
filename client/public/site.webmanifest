@@ -1,0 +1,21 @@
+{
+  "name": "Carbon.ez — Karbonski Volani i Auto Tapaciranje",
+  "short_name": "Carbon.ez",
+  "description": "Ručna izrada karbonskih volana, presvlačenje volana i tapaciranje auto interijera i nautike u Visokom, BiH.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
