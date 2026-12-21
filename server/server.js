@@ -52,8 +52,23 @@ db.query(`
   )
 `)?.catch?.(err => console.error("Gallery migration error:", err.message));
 
-const allowedOrigin = process.env.CLIENT_URL || "http://localhost:5173";
-app.use(cors({ origin: allowedOrigin, credentials: true }));
+// CLIENT_URL may hold one or several comma-separated origins. The production
+// domain (with and without www) is always allowed so a stale CLIENT_URL on the
+// host can't silently break every cross-site request from carbonez.ba.
+const configuredOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+const allowedOrigins = [
+  ...new Set([...configuredOrigins, "https://carbonez.ba", "https://www.carbonez.ba"]),
+];
+const allowedOrigin = configuredOrigins[0]; // used for post-login redirects
+app.use(
+  cors({
+    origin: (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin)),
+    credentials: true,
+  })
+);
 app.use(helmet());
 
 const apiLimiter = rateLimit({

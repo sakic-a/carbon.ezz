@@ -123,13 +123,15 @@ function SortableGalleryItem({ img, onDelete, reorderMode }) {
 }
 
 export default function Admin() {
-    const { user, authLoading } = useAuth();
+    const { user, authLoading, logout } = useAuth();
     const { t, lang } = useLanguage();
     const { products, addProduct, updateProduct, deleteProduct, galleryImages, addGalleryImages, reorderGalleryImages, deleteGalleryImage } = useShop();
     const navigate = useNavigate();
     const [orders, setOrders] = useState([]);
     const [messages, setMessages] = useState([]);
     const [inquiries, setInquiries] = useState([]);
+    const [loadErrors, setLoadErrors] = useState({});
+    const [reloadKey, setReloadKey] = useState(0);
     const [activeTab, setActiveTab] = useState('orders');
     const [pName, setPName] = useState('');
     const [pNameBs, setPNameBs] = useState('');
@@ -220,31 +222,35 @@ export default function Admin() {
             return;
         }
         
-        const fetchAdminData = async () => {
+        let cancelled = false;
+        const loadList = async (key, path, setter) => {
             try {
-                // Fetch individually so one failure doesn't block the others!
-                authFetch(`${API_URL}/api/admin/orders`)
-                    .then(res => res.json())
-                    .then(data => { if (Array.isArray(data)) setOrders(data); })
-                    .catch(err => console.error(err));
-                    
-                authFetch(`${API_URL}/api/admin/messages`)
-                    .then(res => res.json())
-                    .then(data => { if (Array.isArray(data)) setMessages(data); })
-                    .catch(err => console.error(err));
-                    
-                authFetch(`${API_URL}/api/admin/configurator-inquiries`)
-                    .then(res => res.json())
-                    .then(data => { if (Array.isArray(data)) setInquiries(data); })
-                    .catch(err => console.error(err));
-                    
+                const res = await authFetch(`${API_URL}${path}`);
+                if (!res.ok) {
+                    if (!cancelled) setLoadErrors(prev => ({ ...prev, [key]: res.status }));
+                    return;
+                }
+                const data = await res.json();
+                if (cancelled) return;
+                if (Array.isArray(data)) {
+                    setter(data);
+                    setLoadErrors(prev => ({ ...prev, [key]: null }));
+                } else {
+                    setLoadErrors(prev => ({ ...prev, [key]: 'format' }));
+                }
             } catch (err) {
-                console.error("Failed to load admin data", err);
+                console.error(`Failed to load ${key}`, err);
+                if (!cancelled) setLoadErrors(prev => ({ ...prev, [key]: 'network' }));
             }
         };
-        
-        fetchAdminData();
-    }, [navigate, user, authLoading]);
+
+        // Load individually so one failure doesn't block the others
+        loadList('orders', '/api/admin/orders', setOrders);
+        loadList('messages', '/api/admin/messages', setMessages);
+        loadList('inquiries', '/api/admin/configurator-inquiries', setInquiries);
+
+        return () => { cancelled = true; };
+    }, [navigate, user, authLoading, reloadKey]);
     const handleStatusUpdate = async (orderId, status) => {
         try {
             await authFetch(`${API_URL}/api/orders/${orderId}/status`, {
@@ -423,10 +429,60 @@ export default function Admin() {
         }
     };
     if (authLoading || !user || user.role !== 'admin') return null;
+
+    const failedLists = Object.entries(loadErrors).filter(([, v]) => v);
+    const listLabels = lang === 'bs'
+        ? { orders: 'narudžbe', messages: 'poruke', inquiries: 'upiti' }
+        : { orders: 'orders', messages: 'messages', inquiries: 'inquiries' };
+    const failedLabels = failedLists.map(([k]) => listLabels[k]).join(', ');
+    const authFailed = failedLists.some(([, v]) => v === 401 || v === 403);
+    const networkFailed = failedLists.some(([, v]) => v === 'network');
+    const failedStatuses = [...new Set(failedLists.map(([, v]) => v).filter(v => typeof v === 'number' && v !== 401 && v !== 403))];
+
+    let loadErrorMessage = '';
+    if (failedLists.length > 0) {
+        if (authFailed) {
+            loadErrorMessage = lang === 'bs'
+                ? `Prijava je istekla ili nije važeća, pa se ne mogu učitati: ${failedLabels}. Odjavite se i prijavite ponovo.`
+                : `Your login has expired or is invalid, so these could not be loaded: ${failedLabels}. Please log out and log in again.`;
+        } else if (networkFailed) {
+            loadErrorMessage = lang === 'bs'
+                ? `Ne mogu se spojiti na server (mrežna ili CORS greška) pa se ne mogu učitati: ${failedLabels}.`
+                : `Could not reach the server (network or CORS error), so these could not be loaded: ${failedLabels}.`;
+        } else {
+            loadErrorMessage = lang === 'bs'
+                ? `Server je vratio grešku${failedStatuses.length ? ` (${failedStatuses.join(', ')})` : ''} pri učitavanju: ${failedLabels}.`
+                : `The server returned an error${failedStatuses.length ? ` (${failedStatuses.join(', ')})` : ''} while loading: ${failedLabels}.`;
+        }
+    }
+
     return (
         <div className="py-16 bg-gray-50 min-h-screen">
             <div className="container mx-auto px-4">
                 <h1 className="text-3xl font-bold mb-8 text-primary">{t('admin', 'title')}</h1>
+                {loadErrorMessage && (
+                    <div role="alert" className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-sm">
+                        <span>{loadErrorMessage}</span>
+                        <div className="flex gap-2 shrink-0">
+                            <button
+                                type="button"
+                                className="px-3 py-1.5 rounded bg-white border border-red-300 font-semibold hover:bg-red-100"
+                                onClick={() => { setLoadErrors({}); setReloadKey(k => k + 1); }}
+                            >
+                                {lang === 'bs' ? 'Pokušaj ponovo' : 'Retry'}
+                            </button>
+                            {authFailed && (
+                                <button
+                                    type="button"
+                                    className="px-3 py-1.5 rounded bg-red-600 text-white font-semibold hover:bg-red-700"
+                                    onClick={() => { logout(); navigate('/login'); }}
+                                >
+                                    {lang === 'bs' ? 'Prijavi se ponovo' : 'Log in again'}
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8">
                     <div className="bg-white p-5 rounded-lg shadow-sm h-fit">
                         <button
