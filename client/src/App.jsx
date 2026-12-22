@@ -7,27 +7,27 @@ const SITE_URL = "https://carbonez.ba";
 const ROUTE_META = {
   bs: {
     "/": {
-      title: "Carbon.ez | Karbonski Volani, Presvlačenje Volana i Auto Tapaciranje — Visoko, BiH",
+      title: "Carbon.ez | Karbonski Volani i Auto Tapaciranje BiH",
       description:
         "Carbon.ez (Visoko, Bosna i Hercegovina) — ručna izrada karbonskih volana, presvlačenje i preoblikovanje volana (karbon, Alcantara, Nappa koža), online konfigurator te tapaciranje auto interijera i nautike.",
     },
     "/shop": {
-      title: "Trgovina — Gotovi Volani i Dodaci | Carbon.ez BiH",
+      title: "Trgovina — Karbonski Volani i Dodaci | Carbon.ez",
       description:
         "Pregledajte ponudu gotovih karbonskih volana, ručica mjenjača (paddles) i dodataka iz radionice Carbon.ez u Visokom (BiH).",
     },
     "/configurator": {
-      title: "Online Konfigurator Volana — Dizajnirajte Custom Volan | Carbon.ez BiH",
+      title: "Konfigurator Volana — Custom Karbon | Carbon.ez",
       description:
         "Dizajnirajte svoj volan u stvarnom vremenu: odaberite oblik (fabrički, ravno dno, sportski), pravi karbon, italijansku Alkantaru, Nappa kožu i boju konca te zatražite cijenu.",
     },
     "/gallery": {
-      title: "Galerija Radova — Custom Karbonski i Kožni Volani | Carbon.ez BiH",
+      title: "Galerija Radova — Karbonski Volani | Carbon.ez",
       description:
         "Pogledajte galeriju ručno izrađenih karbonskih, Alcantara i kožnih volana ugrađenih u vozila naših klijenata širom BiH i regiona.",
     },
     "/about": {
-      title: "O nama, Česta Pitanja i Kontakt — Visoko, BiH | Carbon.ez",
+      title: "O nama i Kontakt — Visoko, BiH | Carbon.ez",
       description:
         "Saznajte više o radionici Carbon.ez iz Visokog (Bosna i Hercegovina) za presvlačenje volana, tapaciranje auto interijera i nautike. Kontakt: +387 61 353 966.",
     },
@@ -38,25 +38,25 @@ const ROUTE_META = {
   },
   en: {
     "/": {
-      title: "Carbon.ez | Custom Carbon Steering Wheels & Auto Upholstery — Bosnia",
+      title: "Carbon.ez | Custom Carbon Steering Wheels — Bosnia",
       description:
         "Carbon.ez (Visoko, Bosnia & Herzegovina) — handcrafted custom carbon fiber, Italian Alcantara, and Nappa leather steering wheels, real-time configurator, and automotive/marine upholstery.",
     },
     "/shop": {
-      title: "Shop — Custom Steering Wheels & Accessories | Carbon.ez",
+      title: "Shop — Custom Steering Wheels | Carbon.ez",
       description: "Browse custom carbon steering wheels, paddle shifters, and interior performance accessories from Carbon.ez.",
     },
     "/configurator": {
-      title: "Wheel Configurator — Design Your Custom Steering Wheel | Carbon.ez",
+      title: "Wheel Configurator — Custom Steering | Carbon.ez",
       description:
         "Customize your steering wheel shape, carbon fiber, Alcantara, leather, and stitching color in real time and request a quote.",
     },
     "/gallery": {
-      title: "Gallery — Custom Steering Wheel Builds | Carbon.ez",
+      title: "Gallery — Custom Steering Wheels | Carbon.ez",
       description: "Explore completed custom carbon fiber, Alcantara, and leather steering wheel builds installed in customer cars.",
     },
     "/about": {
-      title: "About Us, FAQ & Contact — Visoko, Bosnia & Herzegovina | Carbon.ez",
+      title: "About Us & Contact — Visoko, BiH | Carbon.ez",
       description: "Learn about Carbon.ez custom steering wheel and automotive/marine upholstery workshop in Visoko, Bosnia & Herzegovina.",
     },
     "/privacy-policy": {
