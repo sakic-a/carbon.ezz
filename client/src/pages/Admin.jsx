@@ -5,166 +5,166 @@ import { useShop } from '../context/ShopContext';
 import { useNavigate } from 'react-router-dom';
 import { Package, MessageSquare, ShoppingBag, Trash2, Plus, Edit2, Sliders, Loader2, GripVertical, Image as ImageIcon, X } from 'lucide-react';
 import {
-  DndContext, closestCenter, PointerSensor, KeyboardSensor,
-  useSensor, useSensors, DragOverlay
+    DndContext, closestCenter, PointerSensor, KeyboardSensor,
+    useSensor, useSensors, DragOverlay
 } from '@dnd-kit/core';
 import {
-  arrayMove, SortableContext, sortableKeyboardCoordinates,
-  verticalListSortingStrategy, rectSortingStrategy, useSortable
+    arrayMove, SortableContext, sortableKeyboardCoordinates,
+    verticalListSortingStrategy, rectSortingStrategy, useSortable
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { CATEGORIES } from '../data/categories';
 import { GALLERY_BRANDS, GALLERY_JOB_TYPES, getBrandLabel, getJobTypeLabel } from '../data/galleryCategories';
 import { getImageUrl } from '../utils/imageUrl';
+import { compressImageFile } from '../utils/compressImage';
 import { authFetch } from '../utils/authFetch';
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 function SortableProductRow({ p, lang, reorderMode, onEdit, onDelete, onToggleStock }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: p.id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition: transition ?? 'transform 220ms ease',
-    opacity: isDragging ? 0 : 1,
-  };
-  return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className="flex items-center gap-4 p-3 border-b border-gray-100 last:border-0 bg-white hover:bg-gray-50"
-    >
-      {reorderMode && (
-        <button
-          className="text-gray-300 hover:text-gray-500 cursor-grab active:cursor-grabbing p-1 touch-none shrink-0 transition-colors"
-          title="Drag to reorder"
-          {...attributes}
-          {...listeners}
+    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: p.id });
+    const style = {
+        transform: CSS.Transform.toString(transform),
+        transition: transition ?? 'transform 220ms ease',
+        opacity: isDragging ? 0 : 1,
+    };
+    return (
+        <div
+            ref={setNodeRef}
+            style={style}
+            className="flex items-center gap-4 p-3 border-b border-gray-100 last:border-0 bg-white hover:bg-gray-50"
         >
-          <GripVertical size={20} />
-        </button>
-      )}
-      <img src={getImageUrl(p.image)} alt={p.name} className="w-12 h-12 object-cover rounded shrink-0" />
-      <div className="flex-1 min-w-0">
-        <div className="font-bold truncate">{lang === 'bs' ? (p.nameBs || p.name) : p.name}</div>
-        <div className="text-sm text-gray-500">€{Number(p.price).toFixed(2)} · {p.category}</div>
-      </div>
-      <div className="flex gap-2 items-center shrink-0">
-        <button
-          onClick={() => onToggleStock(p)}
-          className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
-            p.is_in_stock !== false
-              ? 'bg-green-50 text-green-700 hover:bg-green-100 border border-green-200'
-              : 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200'
-          }`}
-          title={lang === 'bs' ? 'Kliknite da promijenite stanje' : 'Click to toggle stock status'}
-        >
-          {p.is_in_stock !== false 
-            ? (lang === 'bs' ? 'Na stanju' : 'In Stock')
-            : (lang === 'bs' ? 'Nije na stanju' : 'Out of Stock')
-          }
-        </button>
-        <button onClick={() => onEdit(p)} className="text-blue-500 hover:bg-blue-50 p-2 rounded transition-colors">
-          <Edit2 size={20} />
-        </button>
-        <button onClick={() => onDelete(p.id)} className="text-red-500 hover:bg-red-50 p-2 rounded transition-colors">
-          <Trash2 size={20} />
-        </button>
-      </div>
-    </div>
-  );
+            {reorderMode && (
+                <button
+                    className="text-gray-300 hover:text-gray-500 cursor-grab active:cursor-grabbing p-1 touch-none shrink-0 transition-colors"
+                    title="Drag to reorder"
+                    {...attributes}
+                    {...listeners}
+                >
+                    <GripVertical size={20} />
+                </button>
+            )}
+            <img src={getImageUrl(p.image)} alt={p.name} className="w-12 h-12 object-cover rounded shrink-0" />
+            <div className="flex-1 min-w-0">
+                <div className="font-bold truncate">{lang === 'bs' ? (p.nameBs || p.name) : p.name}</div>
+                <div className="text-sm text-gray-500">€{Number(p.price).toFixed(2)} · {p.category}</div>
+            </div>
+            <div className="flex gap-2 items-center shrink-0">
+                <button
+                    onClick={() => onToggleStock(p)}
+                    className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 ${p.is_in_stock !== false
+                            ? 'bg-green-50 text-green-700 hover:bg-green-100 border border-green-200'
+                            : 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200'
+                        }`}
+                    title={lang === 'bs' ? 'Kliknite da promijenite stanje' : 'Click to toggle stock status'}
+                >
+                    {p.is_in_stock !== false
+                        ? (lang === 'bs' ? 'Na stanju' : 'In Stock')
+                        : (lang === 'bs' ? 'Nije na stanju' : 'Out of Stock')
+                    }
+                </button>
+                <button onClick={() => onEdit(p)} className="text-blue-500 hover:bg-blue-50 p-2 rounded transition-colors">
+                    <Edit2 size={20} />
+                </button>
+                <button onClick={() => onDelete(p.id)} className="text-red-500 hover:bg-red-50 p-2 rounded transition-colors">
+                    <Trash2 size={20} />
+                </button>
+            </div>
+        </div>
+    );
 }
 
 function SortableGalleryItem({ img, lang, onEdit, onDelete, reorderMode }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: img.id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition: transition ?? 'transform 220ms ease',
-    opacity: isDragging ? 0 : 1,
-  };
-  const brandLabel = getBrandLabel(img.car_brand, lang);
-  const jobLabels = Array.isArray(img.job_types)
-    ? img.job_types.map((j) => getJobTypeLabel(j, lang)).filter(Boolean)
-    : [];
-  const totalPhotos = 1 + (Array.isArray(img.extra_images) ? img.extra_images.length : 0);
+    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: img.id });
+    const style = {
+        transform: CSS.Transform.toString(transform),
+        transition: transition ?? 'transform 220ms ease',
+        opacity: isDragging ? 0 : 1,
+    };
+    const brandLabel = getBrandLabel(img.car_brand, lang);
+    const jobLabels = Array.isArray(img.job_types)
+        ? img.job_types.map((j) => getJobTypeLabel(j, lang)).filter(Boolean)
+        : [];
+    const totalPhotos = 1 + (Array.isArray(img.extra_images) ? img.extra_images.length : 0);
 
-  return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className="relative group aspect-square rounded-lg overflow-hidden border border-gray-200 shadow-sm bg-gray-50"
-    >
-      <img
-          src={getImageUrl(img.src)}
-          alt={img.title || img.alt || `Gallery Image ${img.id}`}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-      />
-      {totalPhotos > 1 && (
-        <span className="absolute top-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
-          {totalPhotos} {lang === 'bs' ? 'slike' : 'photos'}
-        </span>
-      )}
-      {(img.title || brandLabel || jobLabels.length > 0) && (
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-2.5 pt-6 pointer-events-none">
-          {img.title && (
-            <p className="text-white text-xs font-bold truncate mb-1">{img.title}</p>
-          )}
-          <div className="flex flex-wrap gap-1">
-            {brandLabel && (
-              <span className="bg-primary text-black text-[10px] font-extrabold px-1.5 py-0.5 rounded">
-                {brandLabel}
-              </span>
+    return (
+        <div
+            ref={setNodeRef}
+            style={style}
+            className="relative group aspect-square rounded-lg overflow-hidden border border-gray-200 shadow-sm bg-gray-50"
+        >
+            <img
+                src={getImageUrl(img.src)}
+                alt={img.title || img.alt || `Gallery Image ${img.id}`}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            {totalPhotos > 1 && (
+                <span className="absolute top-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
+                    {totalPhotos} {lang === 'bs' ? 'slike' : 'photos'}
+                </span>
             )}
-            {jobLabels.map((lbl) => (
-              <span key={lbl} className="bg-white/20 text-white text-[10px] font-medium px-1.5 py-0.5 rounded backdrop-blur-sm">
-                {lbl}
-              </span>
-            ))}
-          </div>
+            {(img.title || brandLabel || jobLabels.length > 0) && (
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-2.5 pt-6 pointer-events-none">
+                    {img.title && (
+                        <p className="text-white text-xs font-bold truncate mb-1">{img.title}</p>
+                    )}
+                    <div className="flex flex-wrap gap-1">
+                        {brandLabel && (
+                            <span className="bg-primary text-black text-[10px] font-extrabold px-1.5 py-0.5 rounded">
+                                {brandLabel}
+                            </span>
+                        )}
+                        {jobLabels.map((lbl) => (
+                            <span key={lbl} className="bg-white/20 text-white text-[10px] font-medium px-1.5 py-0.5 rounded backdrop-blur-sm">
+                                {lbl}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
+            <div className={`absolute inset-0 bg-black/50 transition-opacity flex items-center justify-center gap-2 ${reorderMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                {reorderMode ? (
+                    <button
+                        type="button"
+                        className="bg-white text-black p-2 rounded hover:bg-gray-200 transition-all duration-200 cursor-grab active:cursor-grabbing"
+                        title="Drag to reorder"
+                        {...attributes}
+                        {...listeners}
+                    >
+                        <GripVertical size={20} />
+                    </button>
+                ) : (
+                    <>
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onEdit(img);
+                            }}
+                            className="bg-white text-black p-2 rounded hover:bg-primary transition-all duration-200"
+                            title={lang === 'bs' ? 'Uredi naslov i kategorije' : 'Edit title & categories'}
+                            onPointerDown={(e) => e.stopPropagation()}
+                        >
+                            <Edit2 size={16} />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (window.confirm(lang === 'bs' ? "Da li ste sigurni da želite obrisati ovu sliku?" : "Are you sure you want to delete this image?")) {
+                                    onDelete(img.id);
+                                }
+                            }}
+                            className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition-all duration-200"
+                            title={lang === 'bs' ? 'Obriši sliku' : 'Delete Image'}
+                            onPointerDown={(e) => e.stopPropagation()}
+                        >
+                            <Trash2 size={16} />
+                        </button>
+                    </>
+                )}
+            </div>
         </div>
-      )}
-      <div className={`absolute inset-0 bg-black/50 transition-opacity flex items-center justify-center gap-2 ${reorderMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-          {reorderMode ? (
-              <button
-                  type="button"
-                  className="bg-white text-black p-2 rounded hover:bg-gray-200 transition-all duration-200 cursor-grab active:cursor-grabbing"
-                  title="Drag to reorder"
-                  {...attributes}
-                  {...listeners}
-              >
-                  <GripVertical size={20} />
-              </button>
-          ) : (
-              <>
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        onEdit(img);
-                    }}
-                    className="bg-white text-black p-2 rounded hover:bg-primary transition-all duration-200"
-                    title={lang === 'bs' ? 'Uredi naslov i kategorije' : 'Edit title & categories'}
-                    onPointerDown={(e) => e.stopPropagation()}
-                >
-                    <Edit2 size={16} />
-                </button>
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        if (window.confirm(lang === 'bs' ? "Da li ste sigurni da želite obrisati ovu sliku?" : "Are you sure you want to delete this image?")) {
-                            onDelete(img.id);
-                        }
-                    }}
-                    className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition-all duration-200"
-                    title={lang === 'bs' ? 'Obriši sliku' : 'Delete Image'}
-                    onPointerDown={(e) => e.stopPropagation()}
-                >
-                    <Trash2 size={16} />
-                </button>
-              </>
-          )}
-      </div>
-    </div>
-  );
+    );
 }
 
 export default function Admin() {
@@ -209,11 +209,12 @@ export default function Admin() {
     const [savingGalleryEdit, setSavingGalleryEdit] = useState(false);
 
     const uploadGalleryFilesToUrls = async (rawFiles) => {
-        const files = Array.from(rawFiles || []).filter(f => f.type.startsWith('image/'));
-        if (files.length === 0) return [];
+        const initialFiles = Array.from(rawFiles || []).filter(f => f.type.startsWith('image/'));
+        if (initialFiles.length === 0) return [];
+        const files = await Promise.all(initialFiles.map(f => compressImageFile(f)));
         for (const file of files) {
-            if (file.size > 5 * 1024 * 1024) {
-                alert(lang === 'bs' ? `Fajl "${file.name}" je prevelik! Maksimalno 5MB.` : `File "${file.name}" is too large! Maximum limit is 5MB.`);
+            if (file.size > 10 * 1024 * 1024) {
+                alert(lang === 'bs' ? `Fajl "${file.name}" je prevelik! Maksimalno 10MB.` : `File "${file.name}" is too large! Maximum limit is 10MB.`);
                 return [];
             }
         }
@@ -306,13 +307,15 @@ export default function Admin() {
         }
     };
 
-    const handleMainImageUpload = async (file) => {
-        if (!file) return;
-        if (file.size > 5 * 1024 * 1024) {
-            alert("File is too large! Maximum limit is 5MB.");
+    const handleMainImageUpload = async (rawFile) => {
+        if (!rawFile) return;
+        setUploadingMain(true);
+        const file = await compressImageFile(rawFile);
+        if (file.size > 10 * 1024 * 1024) {
+            setUploadingMain(false);
+            alert("File is too large! Maximum limit is 10MB.");
             return;
         }
-        setUploadingMain(true);
         const formData = new FormData();
         formData.append("image", file);
         try {
@@ -334,15 +337,17 @@ export default function Admin() {
         }
     };
 
-    const handleGalleryUpload = async (files) => {
-        if (!files || files.length === 0) return;
+    const handleGalleryUpload = async (rawFiles) => {
+        if (!rawFiles || rawFiles.length === 0) return;
+        setUploadingGallery(true);
+        const files = await Promise.all(Array.from(rawFiles).map(f => compressImageFile(f)));
         for (const file of files) {
-            if (file.size > 5 * 1024 * 1024) {
-                alert(`File "${file.name}" is too large! Maximum limit is 5MB.`);
+            if (file.size > 10 * 1024 * 1024) {
+                setUploadingGallery(false);
+                alert(`File "${file.name}" is too large! Maximum limit is 10MB.`);
                 return;
             }
         }
-        setUploadingGallery(true);
         const formData = new FormData();
         files.forEach((file) => formData.append("gallery", file));
         try {
@@ -369,7 +374,7 @@ export default function Admin() {
             navigate('/login');
             return;
         }
-        
+
         let cancelled = false;
         const loadList = async (key, path, setter) => {
             try {
@@ -756,13 +761,13 @@ export default function Admin() {
                                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                     <span className="text-gray-500 sm:text-sm">€</span>
                                                 </div>
-                                                <input 
-                                                    type="number" 
-                                                    step="0.01" 
-                                                    className="w-full pl-8 p-2 border rounded outline-none focus:border-primary transition-colors" 
-                                                    value={pPrice} 
-                                                    onChange={(e) => setPPrice(e.target.value)} 
-                                                    required 
+                                                <input
+                                                    type="number"
+                                                    step="0.01"
+                                                    className="w-full pl-8 p-2 border rounded outline-none focus:border-primary transition-colors"
+                                                    value={pPrice}
+                                                    onChange={(e) => setPPrice(e.target.value)}
+                                                    required
                                                 />
                                             </div>
                                         </div>
@@ -883,16 +888,16 @@ export default function Admin() {
                                             <textarea className="w-full p-2 border rounded h-24" value={pDescription} onChange={e => setPDescription(e.target.value)} placeholder={t('admin', 'productDetailsPlaceholder')}></textarea>
                                         </div>
                                         <div className="md:col-span-2 flex gap-2">
-                                            <button 
-                                                type="submit" 
+                                            <button
+                                                type="submit"
                                                 disabled={uploadingMain || uploadingGallery}
                                                 className="flex items-center gap-2 bg-primary text-black font-bold px-5 py-2 rounded-xl hover:bg-yellow-400 disabled:opacity-50 transition-colors"
                                             >
                                                 {editingProductId ? <Edit2 size={18} /> : <Plus size={18} />} {editingProductId ? t('admin', 'update') : t('admin', 'save')}
                                             </button>
                                             {editingProductId && (
-                                                <button 
-                                                    type="button" 
+                                                <button
+                                                    type="button"
                                                     onClick={() => {
                                                         setEditingProductId(null);
                                                         setPName('');
@@ -902,7 +907,7 @@ export default function Admin() {
                                                         setPGallery([]);
                                                         setPImage('');
                                                         setPCategory('accessories');
-                                                    }} 
+                                                    }}
                                                     className="bg-gray-200 text-gray-700 font-semibold px-5 py-2 rounded-xl hover:bg-gray-300 transition-colors"
                                                 >
                                                     {t('admin', 'cancel')}
@@ -1062,11 +1067,11 @@ export default function Admin() {
                                                         <div>
                                                             <span className="font-semibold">Stitching:</span>{" "}
                                                             <span className="inline-flex items-center gap-1.5 font-medium text-black">
-                                                                <span 
+                                                                <span
                                                                     className="w-3 h-3 rounded-full border border-gray-300 inline-block"
-                                                                    style={{ 
-                                                                        backgroundColor: inq.thread_colour === 'white' ? '#ffffff' : 
-                                                                                        inq.thread_colour === 'black' ? '#000000' : inq.thread_colour 
+                                                                    style={{
+                                                                        backgroundColor: inq.thread_colour === 'white' ? '#ffffff' :
+                                                                            inq.thread_colour === 'black' ? '#000000' : inq.thread_colour
                                                                     }}
                                                                 />
                                                                 {inq.thread_colour}
@@ -1076,7 +1081,7 @@ export default function Admin() {
                                                             <span className="font-semibold">Ring:</span>{" "}
                                                             {inq.ring_enabled ? (
                                                                 <span className="inline-flex items-center gap-1.5 font-medium text-black">
-                                                                    <span 
+                                                                    <span
                                                                         className="w-3 h-3 rounded-full border border-gray-300 inline-block"
                                                                         style={{ backgroundColor: inq.ring_colour }}
                                                                     />

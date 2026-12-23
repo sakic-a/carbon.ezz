@@ -63,6 +63,14 @@ db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS job_types TEXT[] D
   ?.catch?.(err => console.error("Gallery migration error:", err.message));
 db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS extra_images TEXT[] DEFAULT '{}'::TEXT[]")
   ?.catch?.(err => console.error("Gallery migration error:", err.message));
+db.query(`
+  CREATE TABLE IF NOT EXISTS uploaded_files (
+    filename TEXT PRIMARY KEY,
+    mime_type TEXT NOT NULL,
+    data BYTEA NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+  )
+`)?.catch?.(err => console.error("Uploaded files migration error:", err.message));
 
 // CLIENT_URL may hold one or several comma-separated origins. The production
 // domain (with and without www) is always allowed so a stale CLIENT_URL on the
@@ -81,7 +89,8 @@ app.use(
     credentials: true,
   })
 );
-app.use(helmet());
+// Allow cross-origin embedding of /uploads/* images on carbonez.ba
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -107,8 +116,30 @@ const uploadsDir = path.join(__dirname, "uploads");
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir);
 }
-// Serve uploads statically
-app.use("/uploads", express.static(uploadsDir));
+// Serve uploads statically from disk first, falling back to Postgres if container disk was wiped on redeploy
+app.use("/uploads", express.static(uploadsDir, { maxAge: "30d" }));
+app.get("/uploads/:filename", async (req, res) => {
+  const safeName = path.basename(req.params.filename || "");
+  if (!safeName) return res.status(404).end();
+  try {
+    const result = await db.query(
+      "SELECT mime_type, data FROM uploaded_files WHERE filename = $1",
+      [safeName]
+    );
+    if (!result?.rows?.length) {
+      return res.status(404).end();
+    }
+    const { mime_type, data } = result.rows[0];
+    // Cache back onto local disk so subsequent requests hit express.static directly
+    fs.promises.writeFile(path.join(uploadsDir, safeName), data).catch(() => {});
+    res.setHeader("Content-Type", mime_type || "image/jpeg");
+    res.setHeader("Cache-Control", "public, max-age=2592000");
+    return res.send(data);
+  } catch (err) {
+    console.error("Failed to serve uploaded file from DB:", err.message);
+    return res.status(500).end();
+  }
+});
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers["authorization"];
