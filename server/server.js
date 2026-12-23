@@ -48,9 +48,21 @@ db.query(`
     id SERIAL PRIMARY KEY,
     src VARCHAR(255) NOT NULL,
     alt VARCHAR(255),
+    title TEXT,
+    car_brand TEXT,
+    job_types TEXT[] DEFAULT '{}'::TEXT[],
+    extra_images TEXT[] DEFAULT '{}'::TEXT[],
     sort_order INTEGER DEFAULT 0
   )
 `)?.catch?.(err => console.error("Gallery migration error:", err.message));
+db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS title TEXT")
+  ?.catch?.(err => console.error("Gallery migration error:", err.message));
+db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS car_brand TEXT")
+  ?.catch?.(err => console.error("Gallery migration error:", err.message));
+db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS job_types TEXT[] DEFAULT '{}'::TEXT[]")
+  ?.catch?.(err => console.error("Gallery migration error:", err.message));
+db.query("ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS extra_images TEXT[] DEFAULT '{}'::TEXT[]")
+  ?.catch?.(err => console.error("Gallery migration error:", err.message));
 
 // CLIENT_URL may hold one or several comma-separated origins. The production
 // domain (with and without www) is always allowed so a stale CLIENT_URL on the
@@ -796,16 +808,75 @@ app.post("/api/gallery", authenticateToken, requireAdmin, async (req, res) => {
     for (const img of images) {
       currentMax++;
       const src = img.src || img.imageUrl;
-      const alt = img.alt || "Carbon.ez Gallery Image";
+      const title = typeof img.title === "string" && img.title.trim() ? img.title.trim() : null;
+      const rawBrand = img.car_brand ?? img.carBrand ?? null;
+      const carBrand = typeof rawBrand === "string" && rawBrand.trim() ? rawBrand.trim().toLowerCase() : null;
+      const rawJobs = img.job_types ?? img.jobTypes ?? [];
+      const jobTypes = Array.isArray(rawJobs)
+        ? rawJobs.map((j) => String(j).trim().toLowerCase()).filter(Boolean)
+        : [];
+      const rawExtra = img.extra_images ?? img.extraImages ?? [];
+      const extraImages = Array.isArray(rawExtra)
+        ? rawExtra.map((u) => String(u).trim()).filter((u) => u && u !== src)
+        : [];
+      const alt = title || img.alt || "Carbon.ez Gallery Image";
       const result = await db.query(
-        "INSERT INTO gallery_images (src, alt, sort_order) VALUES ($1, $2, $3) RETURNING *",
-        [src, alt, currentMax]
+        "INSERT INTO gallery_images (src, alt, title, car_brand, job_types, extra_images, sort_order) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+        [src, alt, title, carBrand, jobTypes, extraImages, currentMax]
       );
       inserted.push(result.rows[0]);
     }
     res.json({ success: true, inserted });
   } catch (err) {
     console.error("Failed to insert gallery images:", err.message);
+    res.status(500).json({ success: false, error: "Server Error" });
+  }
+});
+
+app.patch("/api/gallery/:id", authenticateToken, requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  const newSrc =
+    typeof req.body.src === "string" && req.body.src.trim()
+      ? req.body.src.trim()
+      : null;
+  const title =
+    typeof req.body.title === "string" && req.body.title.trim()
+      ? req.body.title.trim()
+      : null;
+  const rawBrand = req.body.car_brand ?? req.body.carBrand ?? null;
+  const carBrand =
+    typeof rawBrand === "string" && rawBrand.trim()
+      ? rawBrand.trim().toLowerCase()
+      : null;
+  const rawJobs = req.body.job_types ?? req.body.jobTypes ?? [];
+  const jobTypes = Array.isArray(rawJobs)
+    ? rawJobs.map((j) => String(j).trim().toLowerCase()).filter(Boolean)
+    : [];
+  const rawExtra = req.body.extra_images ?? req.body.extraImages;
+  const extraImages = Array.isArray(rawExtra)
+    ? rawExtra.map((u) => String(u).trim()).filter((u) => u && u !== newSrc)
+    : null;
+  const alt = title || req.body.alt || "Carbon.ez Gallery Image";
+
+  try {
+    const result = await db.query(
+      `UPDATE gallery_images
+       SET src = COALESCE($1, src),
+           title = $2,
+           alt = $3,
+           car_brand = $4,
+           job_types = $5,
+           extra_images = COALESCE($6, extra_images)
+       WHERE id = $7
+       RETURNING *`,
+      [newSrc, title, alt, carBrand, jobTypes, extraImages, id]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, error: "Image not found" });
+    }
+    res.json({ success: true, image: result.rows[0] });
+  } catch (err) {
+    console.error("Failed to update gallery image:", err.message);
     res.status(500).json({ success: false, error: "Server Error" });
   }
 });

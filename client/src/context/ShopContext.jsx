@@ -175,6 +175,27 @@ export function ShopProvider({ children }) {
     }
   };
 
+  const updateGalleryImage = async (id, payload) => {
+    try {
+      const res = await authFetch(`${API_URL}/api/gallery/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.success && data.image) {
+        setGalleryImages((prev) =>
+          prev.map((img) => (img.id === id ? data.image : img))
+        );
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  };
+
   const deleteGalleryImage = async (id) => {
     try {
       const res = await authFetch(`${API_URL}/api/gallery/${id}`, {
@@ -209,6 +230,7 @@ export function ShopProvider({ children }) {
         galleryImages,
         addGalleryImages,
         reorderGalleryImages,
+        updateGalleryImage,
         deleteGalleryImage,
       }}
     >

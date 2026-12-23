@@ -157,6 +157,7 @@ export default function Home() {
                     <img
                       src={getImageUrl(image.src)}
                       alt={
+                        image.title ||
                         image.alt ||
                         (lang === "bs"
                           ? "Ručno rađeni karbonski volan — Carbon.ez Visoko"
